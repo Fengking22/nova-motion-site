@@ -1,0 +1,545 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="NOVA® —— 高密度数字体验实验室。渐变、噪点、玻璃、粒子与物理动效，在同一块屏幕上各司其职。" />
+<meta name="theme-color" content="#07060b" />
+<title>NOVA® — 视觉过载，情绪精准</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff4d'/%3E%3Ctext x='32' y='45' font-size='38' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2308070c'%3EN%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+
+<!-- ============ 载入遮罩 ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__top">
+      <span class="loader__tag">NOVA® EXPERIENCE ENGINE</span>
+      <span class="loader__tag">v4.2 / WEBGL</span>
+    </div>
+    <div class="loader__brand">
+      <span class="loader__word">STACK</span>
+      <span class="loader__word loader__word--outline">UP</span>
+    </div>
+    <div class="loader__bottom">
+      <div class="loader__bar"><i id="loaderBar"></i></div>
+      <div class="loader__meter"><span id="loaderPct">0</span>%</div>
+    </div>
+    <p class="loader__hint">正在装配 128 层视觉材料 · 请稍候</p>
+  </div>
+</div>
+
+<!-- ============ 光标 ============ -->
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel">VIEW</span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ============ 背景层 ============ -->
+<div class="stage" aria-hidden="true">
+  <div class="stage__grid"></div>
+  <div class="stage__beam"></div>
+  <div class="blob blob--a" data-parallax="0.08"></div>
+  <div class="blob blob--b" data-parallax="-0.05"></div>
+  <div class="blob blob--c" data-parallax="0.03"></div>
+  <canvas id="dust"></canvas>
+  <div class="stage__spot" id="spot"></div>
+  <div class="stage__scan"></div>
+  <div class="stage__vignette"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ 顶部进度 ============ -->
+<div class="scroll-rail" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<!-- ============ 导航 ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" data-magnetic>
+    <span class="brand__mark">N</span>
+    <span class="brand__type">NOVA<sup>®</sup></span>
+    <span class="brand__sub">MOTION LAB</span>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#work" data-magnetic data-cursor="GO">作品</a>
+    <a href="#method" data-magnetic data-cursor="GO">方法</a>
+    <a href="#services" data-magnetic data-cursor="GO">能力</a>
+    <a href="#pricing" data-magnetic data-cursor="GO">合作</a>
+  </nav>
+  <div class="nav__right">
+    <span class="nav__status"><i></i>2 个档期开放</span>
+    <a href="#contact" class="btn btn--ghost" data-magnetic data-cursor="HI">开始合作 ↗</a>
+    <button type="button" class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- ============ 移动端菜单 ============ -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="导航菜单">
+  <div class="menu__inner">
+    <div class="menu__top"><span>NOVA® / MENU</span><span>31°13'N 121°28'E</span></div>
+    <nav class="menu__links">
+      <a href="#work"><span>01</span>作品<i>↗</i></a>
+      <a href="#method"><span>02</span>方法<i>↗</i></a>
+      <a href="#services"><span>03</span>能力<i>↗</i></a>
+      <a href="#pricing"><span>04</span>合作<i>↗</i></a>
+      <a href="#contact"><span>05</span>联系<i>↗</i></a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:hello@nova.studio">hello@nova.studio</a>
+      <span>上海 / 东京 / 柏林</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__deco">
+    <span class="hero__coord">31°13' N / 121°28' E</span>
+    <span class="hero__coord hero__coord--r">SCROLL ↓ 01 / 09</span>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <div class="eyebrow"><i></i> 高密度数字体验实验室 · EST. 2017</div>
+      <h1 class="display" data-split>
+        视觉过载，<br />
+        <span class="italic">情绪</span>精准。
+      </h1>
+      <p class="hero__lead">
+        我们把渐变、噪点、玻璃、粒子与物理动效叠进同一块屏幕——<br />
+        不是为了炫技，而是让每一次滚动都有重量。
+      </p>
+      <div class="hero__actions">
+        <a href="#work" class="btn btn--solid" data-magnetic data-cursor="LOOK">
+          <span>进入作品场</span><span class="btn__arrow">↘</span>
+        </a>
+        <a href="#contact" class="btn btn--line" data-magnetic>
+          <span>聊聊你的项目</span>
+        </a>
+      </div>
+      <div class="hero__tags">
+        <span>WEBGL</span><span>GSAP-LIKE EASING</span><span>DESIGN SYSTEM</span><span>SOUND</span>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__stack" id="heroStack">
+        <figure class="card hero__card hero__card--back" data-depth="-1">
+          <img src="assets/img/shot-3.jpg" alt="抽象材质研究" />
+          <figcaption>STUDY / 04</figcaption>
+        </figure>
+        <figure class="card hero__card hero__card--mid" data-depth="-0.5">
+          <img src="assets/img/shot-2.jpg" alt="光影实验" />
+          <figcaption>LIGHT / 12</figcaption>
+        </figure>
+        <figure class="card hero__card hero__card--main" data-cursor="VIEW">
+          <img src="assets/img/shot-1.jpg" alt="NOVA 主视觉" />
+          <div class="hero__card-hud">
+            <span>LIVE RENDER</span><span class="dot"></span><span>FPS 60</span>
+          </div>
+          <figcaption class="hero__card-cap">
+            <strong>CHROMA / 001</strong>
+            <span>128 layers · 4.2 MB</span>
+          </figcaption>
+        </figure>
+
+        <div class="float-chip float-chip--a" data-depth="0.7">
+          <span class="float-chip__k">MOTION SCORE</span>
+          <span class="float-chip__v">98<span>.4</span></span>
+          <div class="spark" aria-hidden="true"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:80%"></i></div>
+        </div>
+
+        <div class="float-chip float-chip--b" data-depth="0.4">
+          <span class="dot"></span> AVAILABLE FOR Q2
+        </div>
+
+        <div class="float-badge">
+          <svg viewBox="0 0 120 120" class="float-badge__ring">
+            <defs><path id="circlePath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" /></defs>
+            <text><textPath href="#circlePath">AWARD-WINNING · SHIPPED · MOTION · </textPath></text>
+          </svg>
+          <span aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__foot">
+    <span class="hero__foot-item"><i></i> 上海 / 东京 / 柏林</span>
+    <span class="hero__foot-item">平均交付 6.4 周</span>
+    <span class="hero__foot-item hero__foot-item--muted">↓ 往下滚，材料会更多</span>
+  </div>
+</section>
+
+<!-- ============ 跑马灯 ============ -->
+<div class="band" data-cursor="DRAG">
+  <div class="band__track">
+    <span>视觉系统</span><b>✳</b><span>物理动效</span><b>✳</b><span>界面堆叠</span><b>✳</b><span>声音设计</span><b>✳</b><span>创意编码</span><b>✳</b>
+    <span>视觉系统</span><b>✳</b><span>物理动效</span><b>✳</b><span>界面堆叠</span><b>✳</b><span>声音设计</span><b>✳</b><span>创意编码</span><b>✳</b>
+  </div>
+</div>
+
+<!-- ============ ABOUT / 数据 ============ -->
+<section class="about" id="about">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-head__idx">02</span>
+      <h2 class="section-head__title">我们不克制。<br />但我们非常克制地堆。</h2>
+      <p class="section-head__note">NOVA® 是一间 12 人的跨学科工作室。我们相信「密度」是一种语言：当所有元素都被精心校准，过载就会变成秩序。</p>
+    </div>
+
+    <div class="about__body">
+      <div class="about__manifesto">
+        <p class="reveal">大多数网站失败，不是因为太简单，而是因为——<em>没有勇气把细节做到能被感知</em>。一条 40ms 的缓动差、0.5px 的描边误差、一次错位的遮罩，都会让整体塌陷。</p>
+        <p class="reveal" style="--d:.1s">所以我们把「堆料」当成工艺：每一层玻璃都有厚度，每一颗粒子都有寿命，每一段滚动都有落点。你不会知道它为什么舒服，但你会一直待下去。</p>
+        <a href="#method" class="link-arrow reveal" style="--d:.2s" data-magnetic>阅读我们的方法 <span>→</span></a>
+      </div>
+      <div class="about__stats">
+        <div class="stat reveal" style="--d:.05s">
+          <span class="stat__num" data-count="128">0</span><span class="stat__unit">层</span>
+          <span class="stat__label">单页平均视觉层数</span>
+        </div>
+        <div class="stat reveal" style="--d:.12s">
+          <span class="stat__num" data-count="64" data-decimals="1">0</span><span class="stat__unit">ms</span>
+          <span class="stat__label">交互响应上限</span>
+        </div>
+        <div class="stat reveal" style="--d:.19s">
+          <span class="stat__num" data-count="37">0</span><span class="stat__unit">+</span>
+          <span class="stat__label">已交付体验项目</span>
+        </div>
+        <div class="stat reveal" style="--d:.26s">
+          <span class="stat__num" data-count="98">0</span><span class="stat__unit">%</span>
+          <span class="stat__label">客户续约意愿</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作品 BENTO ============ -->
+<section class="work" id="work">
+  <div class="shell">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="section-head__idx">03</span>
+        <h2 class="section-head__title">选集<span class="muted">/ 2024—2026</span></h2>
+      </div>
+      <p class="section-head__note">六个不同密度的样本。把它们叠在一起看，就是我们的语法。</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile--a reveal" data-tilt data-cursor="OPEN">
+        <img src="assets/img/shot-2.jpg" alt="LUMEN OS 项目封面" loading="lazy" />
+        <div class="tile__veil"></div>
+        <div class="tile__top"><span class="pill">系统级动效</span><span class="tile__no">01</span></div>
+        <div class="tile__body">
+          <h3>LUMEN OS</h3>
+          <p>为 4000 万用户重写操作系统的动效语言：134 条曲线、9 种转场、零学习成本。</p>
+          <div class="tile__meta"><span>DESIGN SYSTEM</span><span>2026</span></div>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+
+      <article class="tile tile--b reveal" style="--d:.06s" data-tilt data-cursor="OPEN">
+        <img src="assets/img/shot-3.jpg" alt="HELIX 品牌项目封面" loading="lazy" />
+        <div class="tile__veil"></div>
+        <div class="tile__top"><span class="pill pill--violet">品牌重塑</span><span class="tile__no">02</span></div>
+        <div class="tile__body">
+          <h3>HELIX</h3>
+          <p>从一条螺旋开始的品牌宇宙。</p>
+          <div class="tile__meta"><span>BRANDING</span><span>2025</span></div>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+
+      <article class="tile tile--c reveal" style="--d:.12s" data-tilt data-cursor="OPEN">
+        <div class="tile__ui">
+          <div class="ui-chart">
+            <span style="--v:42%"></span><span style="--v:66%"></span><span style="--v:38%"></span><span style="--v:82%"></span><span style="--v:58%"></span><span style="--v:94%"></span><span style="--v:72%"></span>
+          </div>
+          <div class="ui-rows"><i></i><i></i><i></i></div>
+        </div>
+        <div class="tile__top"><span class="pill pill--lime">实时数据</span><span class="tile__no">03</span></div>
+        <div class="tile__body">
+          <h3>PULSE</h3>
+          <p>数据看板的另一种性格：把 12 张图表塞进一屏，还不吵。</p>
+          <div class="tile__meta"><span>PRODUCT</span><span>2026</span></div>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+
+      <article class="tile tile--d reveal" style="--d:.18s" data-tilt data-cursor="OPEN">
+        <img src="assets/img/shot-4.jpg" alt="AETHER 电商项目封面" loading="lazy" />
+        <div class="tile__veil"></div>
+        <div class="tile__top"><span class="pill">WebGL 电商</span><span class="tile__no">04</span></div>
+        <div class="tile__body">
+          <h3>AETHER</h3>
+          <p>商品在滚动中被光重新塑形。</p>
+          <div class="tile__meta"><span>COMMERCE</span><span>2025</span></div>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+
+      <article class="tile tile--e reveal" style="--d:.24s" data-tilt data-cursor="OPEN">
+        <img src="assets/img/shot-1.jpg" alt="ORBIT 音乐节视觉" loading="lazy" />
+        <div class="tile__veil"></div>
+        <div class="tile__top"><span class="pill pill--pink">文化现场</span><span class="tile__no">05</span></div>
+        <div class="tile__body">
+          <h3>ORBIT FEST</h3>
+          <p>72 小时不间断的粒子海报生成器。</p>
+          <div class="tile__meta"><span>CAMPAIGN</span><span>2024</span></div>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+
+      <article class="tile tile--f reveal" style="--d:.3s" data-tilt>
+        <div class="tile__radar" aria-hidden="true">
+          <div class="radar"><i></i><i></i><i></i><span></span></div>
+        </div>
+        <div class="tile__body">
+          <h3>能力密度<br /><span class="muted">CAPABILITY</span></h3>
+          <ul class="tile__list">
+            <li><span>动效工程</span><b>98</b></li>
+            <li><span>视觉系统</span><b>94</b></li>
+            <li><span>前端实现</span><b>91</b></li>
+          </ul>
+        </div>
+        <div class="tile__glow"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 堆叠卡片 / 方法 ============ -->
+<section class="method" id="method">
+  <div class="method__sticky">
+    <div class="method__head">
+      <span class="section-head__idx section-head__idx--light">04</span>
+      <h2 class="method__title">三层，<br />就够了。</h2>
+      <p>不，是三层之后，再叠三层。我们的方法论像混凝土：每一层都要等上一层凝固。</p>
+      <div class="method__layers" aria-hidden="true">
+        <i></i><i></i><i></i>
+        <span>STACK / 03 LAYERS / 128 ASSETS</span>
+      </div>
+    </div>
+
+    <div class="stack" id="stack">
+      <article class="stack__card stack__card--1">
+        <span class="stack__no">01 / OBSERVE</span>
+        <h3>先看，<br />别急着设计。</h3>
+        <p>两周的密度审计：竞品拆解、用户视线热区、性能预算。我们记录 200 个微交互，只留下 12 个真正有用的。</p>
+        <div class="stack__viz">
+          <span class="viz-bar" style="--w:88%"></span>
+          <span class="viz-bar" style="--w:64%"></span>
+          <span class="viz-bar" style="--w:41%"></span>
+          <span class="viz-bar" style="--w:76%"></span>
+        </div>
+      </article>
+
+      <article class="stack__card stack__card--2">
+        <span class="stack__no">02 / STACK</span>
+        <h3>然后，<br />把材料堆起来。</h3>
+        <p>色彩、材质、排版、动效、声音，五套语言并行搭建。我们用真实的滚动与真实的物理去测试，而不是在静态稿里猜。</p>
+        <div class="stack__viz stack__viz--grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+
+      <article class="stack__card stack__card--3">
+        <span class="stack__no">03 / TUNE</span>
+        <h3>最后，<br />拿走 90%。</h3>
+        <p>砍掉一半动画，把剩下的调到 60fps。真正的完成感来自克制：用户记住的永远是最顺的那一刀。</p>
+        <div class="stack__viz stack__viz--ring"><span>60<small>FPS</small></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 能力 ============ -->
+<section class="services" id="services">
+  <div class="shell">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="section-head__idx">05</span>
+        <h2 class="section-head__title">能力清单</h2>
+      </div>
+      <p class="section-head__note">悬停任意一行，材料会浮出来。</p>
+    </div>
+
+    <ul class="svc" id="svc">
+      <li class="svc__row" data-img="assets/img/shot-1.jpg">
+        <span class="svc__no">01</span>
+        <span class="svc__name">动效设计 <em>Motion</em></span>
+        <span class="svc__tags">曲线 / 转场 / 微交互</span>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__row" data-img="assets/img/shot-2.jpg">
+        <span class="svc__no">02</span>
+        <span class="svc__name">界面系统 <em>System</em></span>
+        <span class="svc__tags">令牌 / 组件 / 文档</span>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__row" data-img="assets/img/shot-3.jpg">
+        <span class="svc__no">03</span>
+        <span class="svc__name">创意编码 <em>Creative</em></span>
+        <span class="svc__tags">WebGL / 着色器 / 生成艺术</span>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__row" data-img="assets/img/shot-4.jpg">
+        <span class="svc__no">04</span>
+        <span class="svc__name">品牌视觉 <em>Identity</em></span>
+        <span class="svc__tags">标志 / 字体 / 动态识别</span>
+        <span class="svc__arrow">↗</span>
+      </li>
+      <li class="svc__row" data-img="assets/img/shot-2.jpg">
+        <span class="svc__no">05</span>
+        <span class="svc__name">声音设计 <em>Sound</em></span>
+        <span class="svc__tags">UI 音效 / 环境声 / 混音</span>
+        <span class="svc__arrow">↗</span>
+      </li>
+    </ul>
+    <div class="svc__float" id="svcFloat" aria-hidden="true"><img src="assets/img/shot-1.jpg" alt="" /></div>
+  </div>
+</section>
+
+<!-- ============ 引言 ============ -->
+<section class="quote">
+  <div class="quote__inner">
+    <span class="quote__mark">“</span>
+    <blockquote data-split>
+      好的动效不是<br />被看见的，<br /><span class="italic">是被身体记住的。</span>
+    </blockquote>
+    <div class="quote__by"><span class="dot"></span> 陈默 · 创意技术总监</div>
+  </div>
+  <div class="quote__marquee"><div><span>60 FPS</span><b>·</b><span>60 FPS</span><b>·</b><span>60 FPS</span><b>·</b><span>60 FPS</span><b>·</b><span>60 FPS</span><b>·</b><span>60 FPS</span><b>·</b></div></div>
+</section>
+
+<!-- ============ 合作方案 ============ -->
+<section class="pricing" id="pricing">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-head__idx">06</span>
+      <h2 class="section-head__title">合作方式</h2>
+      <p class="section-head__note">明码标价，是因为我们不想把时间花在报价上。</p>
+    </div>
+    <div class="plans">
+      <article class="plan reveal" data-tilt>
+        <div class="plan__top"><span>SPRINT</span><i>01</i></div>
+        <h3>单点冲刺</h3>
+        <div class="plan__price"><small>¥</small>48,000<span>/ 起</span></div>
+        <p>一个页面、一个组件库、一次动效重构。2 周内交付。</p>
+        <ul>
+          <li>动效审计报告</li>
+          <li>1 个高保真页面</li>
+          <li>源码 + 交接文档</li>
+        </ul>
+        <a href="#contact" class="btn btn--line" data-magnetic>选择</a>
+      </article>
+
+      <article class="plan plan--hot reveal" style="--d:.08s" data-tilt>
+        <span class="plan__tag">MOST PICKED</span>
+        <div class="plan__top"><span>STUDIO</span><i>02</i></div>
+        <h3>整站共建</h3>
+        <div class="plan__price"><small>¥</small>180,000<span>/ 起</span></div>
+        <p>从策略到上线，4—8 人的小队驻场式推进。</p>
+        <ul>
+          <li>品牌 + 界面 + 动效</li>
+          <li>WebGL 定制场景</li>
+          <li>性能预算与 QA</li>
+          <li>3 个月维护</li>
+        </ul>
+        <a href="#contact" class="btn btn--solid" data-magnetic data-cursor="TALK">选择</a>
+      </article>
+
+      <article class="plan reveal" style="--d:.16s" data-tilt>
+        <div class="plan__top"><span>PARTNER</span><i>03</i></div>
+        <h3>长期合伙</h3>
+        <div class="plan__price"><small>¥</small>72,000<span>/ 月</span></div>
+        <p>像你们的内部创意团队，按月排产，随时插单。</p>
+        <ul>
+          <li>无限次迭代</li>
+          <li>专属设计系统</li>
+          <li>季度视觉实验</li>
+        </ul>
+        <a href="#contact" class="btn btn--line" data-magnetic>选择</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="shell faq__grid">
+    <div class="faq__head">
+      <span class="section-head__idx">07</span>
+      <h2 class="section-head__title">常见问题</h2>
+      <p>还有什么想问的？<a href="#contact" class="link-underline">直接发邮件</a>，我们 12 小时内回。</p>
+    </div>
+    <div class="faq__list" id="faqList">
+      <div class="faq__item">
+        <button type="button" class="faq__q"><span>动效真的有必要这么重吗？</span><i></i></button>
+        <div class="faq__a"><p>重的是感受，不是体积。我们把视觉密度做高，把资源体积压死：所有动画都在 60fps 预算内，首屏 JS 不超过 90KB。堆料是结果，不是手段。</p></div>
+      </div>
+      <div class="faq__item">
+        <button type="button" class="faq__q"><span>你们接小项目吗？</span><i></i></button>
+        <div class="faq__a"><p>接。单点冲刺就是为小项目准备的，48,000 起，两周交付，包含源码与文档。</p></div>
+      </div>
+      <div class="faq__item">
+        <button type="button" class="faq__q"><span>能否只做设计，不做开发？</span><i></i></button>
+        <div class="faq__a"><p>可以，但我们的设计稿通常带可交互原型。如果只出静态稿，价格会低 30%，但效果会打七折——我们不推荐。</p></div>
+      </div>
+      <div class="faq__item">
+        <button type="button" class="faq__q"><span>技术栈怎么选？</span><i></i></button>
+        <div class="faq__a"><p>看场景。内容型站点用 Astro / Next，重交互用原生 + WebGL，后台类产品优先设计系统而非特效。我们不绑定框架。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / 联系 ============ -->
+<section class="finale" id="contact">
+  <div class="finale__glow" aria-hidden="true"></div>
+  <div class="shell finale__inner">
+    <span class="section-head__idx section-head__idx--light">08 / CONTACT</span>
+    <h2 class="finale__title" data-split>让我们把<br /><span class="italic">材料堆满</span>你的屏幕。</h2>
+    <p class="finale__lead">告诉我们一件事：你希望用户在打开页面的第 3 秒，感觉到什么？</p>
+    <form class="subscribe" id="subscribeForm">
+      <label class="sr-only" for="email">邮箱</label>
+      <input id="email" type="email" placeholder="your@studio.com" required />
+      <button type="submit" class="btn btn--solid" data-magnetic><span>发送简报</span><span class="btn__arrow">↗</span></button>
+    </form>
+    <div class="finale__links">
+      <a href="mailto:hello@nova.studio" data-magnetic>hello@nova.studio</a>
+      <span>+86 21 0000 0000</span>
+      <span>上海市徐汇区 · 西岸</span>
+    </div>
+  </div>
+
+  <div class="finale__massive" aria-hidden="true">NOVA®</div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__inner">
+    <div class="foot__brand">
+      <span class="brand__mark">N</span>
+      <div><strong>NOVA® MOTION LAB</strong><span>高密度数字体验 · 2017—2026</span></div>
+    </div>
+    <nav class="foot__nav">
+      <a href="#work">作品</a><a href="#method">方法</a><a href="#services">能力</a><a href="#pricing">合作</a>
+    </nav>
+    <div class="foot__social">
+      <a href="#" data-magnetic>IG</a><a href="#" data-magnetic>BE</a><a href="#" data-magnetic>X</a><a href="#" data-magnetic>GH</a>
+    </div>
+    <div class="foot__meta">
+      <span id="clock">--:--:--</span>
+      <span>© 2026 NOVA STUDIO. ALL LAYERS RESERVED.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<script src="main.js"></script>
+</body>
+</html>
